@@ -1,0 +1,206 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+  "config": {
+    "files": [
+      {
+        "path": "config/config.json",
+        "hidden": [
+          "version"
+        ],
+        "listedOnly": true,
+        "restartRequired": false,
+        "sections": [
+          {
+            "title": {
+              "en_US": "General",
+              "ja_JP": "全般"
+            },
+            "options": [
+              {
+                "key": "enabled",
+                "label": {
+                  "en_US": "Enabled",
+                  "ja_JP": "有効"
+                }
+              },
+              {
+                "key": "toggleKey",
+                "label": {
+                  "en_US": "Toggle hotkey",
+                  "ja_JP": "切り替えキー"
+                },
+                "description": {
+                  "en_US": "Examples: F12, Ctrl+Shift+D, none",
+                  "ja_JP": "例 F12、Ctrl+Shift+D、none"
+                }
+              },
+              {
+                "key": "showToggleMessages",
+                "label": {
+                  "en_US": "Show toggle messages",
+                  "ja_JP": "切り替えをチャットに表示"
+                }
+              },
+              {
+                "key": "fullSpeedWhileLoading",
+                "label": {
+                  "en_US": "Full speed while loading",
+                  "ja_JP": "読み込み中はFPSを制限しない"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Focused",
+              "ja_JP": "アクティブ"
+            },
+            "options": [
+              {
+                "key": "focused.fpsLimit",
+                "label": {
+                  "en_US": "Maximum FPS (0 = no limit)",
+                  "ja_JP": "FPS上限（0で制限なし）"
+                }
+              },
+              {
+                "key": "focused.volumePercent",
+                "label": {
+                  "en_US": "Game volume",
+                  "ja_JP": "ゲーム音量"
+                },
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "format": "%d%%"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Hovered",
+              "ja_JP": "カーソルがウィンドウ上"
+            },
+            "options": [
+              {
+                "key": "hovered.fpsLimit",
+                "label": {
+                  "en_US": "Maximum FPS (0 = no limit)",
+                  "ja_JP": "FPS上限（0で制限なし）"
+                }
+              },
+              {
+                "key": "hovered.volumePercent",
+                "label": {
+                  "en_US": "Game volume",
+                  "ja_JP": "ゲーム音量"
+                },
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "format": "%d%%"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Unfocused",
+              "ja_JP": "非アクティブ"
+            },
+            "options": [
+              {
+                "key": "unfocused.fpsLimit",
+                "label": {
+                  "en_US": "Maximum FPS (0 = no limit)",
+                  "ja_JP": "FPS上限（0で制限なし）"
+                }
+              },
+              {
+                "key": "unfocused.volumePercent",
+                "label": {
+                  "en_US": "Game volume",
+                  "ja_JP": "ゲーム音量"
+                },
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "format": "%d%%"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Minimized",
+              "ja_JP": "最小化"
+            },
+            "options": [
+              {
+                "key": "minimized.fpsLimit",
+                "label": {
+                  "en_US": "Maximum FPS (0 = no limit)",
+                  "ja_JP": "FPS上限（0で制限なし）"
+                }
+              },
+              {
+                "key": "minimized.volumePercent",
+                "label": {
+                  "en_US": "Game volume",
+                  "ja_JP": "ゲーム音量"
+                },
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "format": "%d%%"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Idle",
+              "ja_JP": "無操作"
+            },
+            "options": [
+              {
+                "key": "idle.enabled",
+                "label": {
+                  "en_US": "Enable idle profile",
+                  "ja_JP": "無操作プロファイルを有効化"
+                }
+              },
+              {
+                "key": "idle.timeoutSeconds",
+                "label": {
+                  "en_US": "Idle timeout (seconds)",
+                  "ja_JP": "無操作と判定するまでの秒数"
+                }
+              },
+              {
+                "key": "idle.profile.fpsLimit",
+                "label": {
+                  "en_US": "Maximum FPS (0 = no limit)",
+                  "ja_JP": "FPS上限（0で制限なし）"
+                }
+              },
+              {
+                "key": "idle.profile.volumePercent",
+                "label": {
+                  "en_US": "Game volume",
+                  "ja_JP": "ゲーム音量"
+                },
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "format": "%d%%"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "commands": [
+    "dfps status",
+    "dfps toggle",
+    "dfps reload"
+  ]
+}

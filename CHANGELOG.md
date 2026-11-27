@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to **DynamicFPS for LeviLamina** are documented in this file.
+
+## [1.0.0] - 2026-11-27
+
+Initial public release for **Minecraft: Bedrock Edition 1.26.60.5 / LeviLamina Client 26.60.x**.
+
+### Added
+- **Window-State Power Profiles (`src/core/`, `src/mod/`)**:
+  - Automatic frame rate pacing (`MinecraftGame::$update`) and relative Windows audio session volume scaling (`ISimpleAudioVolume`) for `focused`, `hovered`, `unfocused`, `minimized`, and optional `idle` states.
+  - Automatic pause of frame limiting during loading screens (`fullSpeedWhileLoading`, enabled by default).
+  - Automatic restoration of the original Windows mixer volume on focus gain, disable, or clean game exit, while preserving manual mixer adjustments.
+- **Configuration & ModMenuBE Integration**:
+  - Auto-generated JSON config at `mods/DynamicFPS/config/config.json` with validation, value clamping, and ~500 ms live hot-reload (no restart required).
+  - Bundled `modmenu.json` with English and Japanese labels for live editing in ModMenuBE.
+- **Client-Side Commands & Optional Hotkey**:
+  - Local-only chat command interception (`/dfps`, `/dynamicfps`, `.dfps`, `.dynamicfps`) supporting `status`, `on`, `off`, `toggle`, `reload`, and `help` without transmitting to remote servers.
+  - Optional modifier-aware toggle hotkey (`toggleKey`, default `"none"`).
+- **Testing & Documentation**:
+  - Standalone `dynamicfps_tests` core unit test suite (state precedence, config sanitization, frame pacer deadlines, command and hotkey parsing).
+  - Bilingual documentation (`README.md`, `README.ja.md`, `CHANGELOG.md`), MIT `LICENSE`, and `lip.toml` / `tooth.json` package manifests.
