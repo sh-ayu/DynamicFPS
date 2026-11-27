@@ -1,7 +1,7 @@
 {
   "name": "DynamicFPS",
   "entry": "DynamicFPS.dll",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "native",
   "platform": "client",
   "description": "Reduces frame rate and game audio based on window focus and inactivity."

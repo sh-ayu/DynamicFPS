@@ -1,5 +1,17 @@
 {
   "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+  "authors": [
+    "sh-ayu"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "badges": [
+    "client"
+  ],
+  "lip": "github.com/sh-ayu/DynamicFPS",
+  "links": {
+    "source": "https://github.com/sh-ayu/DynamicFPS"
+  },
   "config": {
     "files": [
       {

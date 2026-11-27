@@ -139,5 +139,5 @@ xmake run dynamicfps_tests
 
 ## Credits & License
 
-- **Inspiration**: [juliand665/Dynamic-FPS](https://github.com/juliand665/Dynamic-FPS) by **juliand665 & Contributors** (MIT License).
+- **Inspiration & Icon**: [juliand665/Dynamic-FPS](https://github.com/juliand665/Dynamic-FPS) by **Julian Dunskus (juliand665) & Contributors** (MIT License). The mod icon (`assets/icon.png`) is reused from the upstream project under the MIT License.
 - **License**: Released under the **MIT License**. See [LICENSE](LICENSE) for details.

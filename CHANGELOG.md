@@ -2,6 +2,12 @@
 
 All notable changes to **DynamicFPS for LeviLamina** are documented in this file.
 
+## [1.0.1] - 2026-11-27
+
+### Added
+- Added the Dynamic FPS mod icon (`assets/icon.png`, MIT License from upstream [juliand665/Dynamic-FPS](https://github.com/juliand665/Dynamic-FPS)) for LeviMC Mods listing (`lip.toml`) and ModMenuBE (`modmenu.json` + bundled `icon.png`).
+- Added ModMenuBE metadata fields (`authors`, `license`, `icon`, `badges`, `lip`, `links`) to `modmenu.json`.
+
 ## [1.0.0] - 2026-11-27
 
 Initial public release for **Minecraft: Bedrock Edition 1.26.60.5 / LeviLamina Client 26.60.x**.

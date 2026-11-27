@@ -1,12 +1,12 @@
 format = 4
 id = "github.com/sh-ayu/DynamicFPS"
-version = "1.0.0"
+version = "1.0.1"
 
 [info]
 name = "DynamicFPS"
 description = "Reduces frame rate and game volume automatically when Minecraft Bedrock is unfocused, minimized, or idle."
 tags = ["optimization", "utility"]
-logo = "https://avatars.githubusercontent.com/u/174009190"
+logo = "https://raw.githubusercontent.com/sh-ayu/DynamicFPS/main/assets/icon.png"
 
 [[variants.""]]
 side = "client"

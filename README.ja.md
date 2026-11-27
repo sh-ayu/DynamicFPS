@@ -139,5 +139,5 @@ xmake run dynamicfps_tests
 
 ## クレジット＆ライセンス
 
-- **参考 Mod**: Java 版 [juliand665/Dynamic-FPS](https://github.com/juliand665/Dynamic-FPS)（juliand665 & Contributors、MIT License）
+- **参考 Mod・アイコン**: Java 版 [juliand665/Dynamic-FPS](https://github.com/juliand665/Dynamic-FPS)（Julian Dunskus / juliand665 & Contributors、MIT License）。Mod アイコン（`assets/icon.png`）は MIT ライセンスに基づき原作リポジトリから利用しています。
 - **ライセンス**: **MIT License** の下で公開されます。詳細は [LICENSE](LICENSE) をご覧ください。
