@@ -2,6 +2,12 @@
 
 All notable changes to **DynamicFPS for LeviLamina** are documented in this file.
 
+## [1.0.2] - 2026-11-29
+
+### Fixed
+- The first `config.json` is written to a temporary file and then renamed, so an interrupted first launch no longer leaves a broken or empty config.
+- Audio sessions whose volume cannot be read or restored (for example, sessions that have ended) are dropped after three failed attempts instead of being retried forever.
+
 ## [1.0.1] - 2026-11-27
 
 ### Added
