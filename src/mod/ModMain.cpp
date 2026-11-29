@@ -128,10 +128,19 @@ bool Mod::load() {
     try {
         if (!std::filesystem::exists(mConfigPath)) {
             std::filesystem::create_directories(mConfigPath.parent_path());
-            std::ofstream out(mConfigPath);
-            out.exceptions(std::ios::failbit | std::ios::badbit);
-            out << Json(ConfigData{}).dump(4) << '\n';
-            out.close();
+            auto tmpPath = mConfigPath;
+            tmpPath += ".tmp";
+            try {
+                std::ofstream out(tmpPath, std::ios::binary | std::ios::trunc);
+                out.exceptions(std::ios::failbit | std::ios::badbit);
+                out << Json(ConfigData{}).dump(4) << '\n';
+                out.close();
+                std::filesystem::rename(tmpPath, mConfigPath);
+            } catch (...) {
+                std::error_code ec;
+                std::filesystem::remove(tmpPath, ec);
+                throw;
+            }
         }
     } catch (std::exception const& error) {
         mSelf->getLogger().warn("Unable to create config.json: {}", error.what());

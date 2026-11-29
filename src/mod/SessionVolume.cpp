@@ -13,15 +13,22 @@ SessionVolume::SessionVolume() {
 SessionVolume::~SessionVolume() { restore(); }
 
 void SessionVolume::restore() {
+    constexpr int kMaxRestoreFailures = 3;
     for (auto it = mChanges.begin(); it != mChanges.end();) {
         auto& change = it->second;
         float current = 0;
         if (FAILED(change.session->GetMasterVolume(&current))) {
-            ++it;
+            if (++change.restoreFailures >= kMaxRestoreFailures) {
+                it = mChanges.erase(it);
+            } else {
+                ++it;
+            }
             continue;
         }
         if (std::abs(current - change.applied) > 0.0001f ||
             SUCCEEDED(change.session->SetMasterVolume(change.original, nullptr))) {
+            it = mChanges.erase(it);
+        } else if (++change.restoreFailures >= kMaxRestoreFailures) {
             it = mChanges.erase(it);
         } else {
             ++it;
@@ -70,6 +77,8 @@ void SessionVolume::updateSessions(IMMDevice& device, float multiplier) {
         if (FAILED(volume->GetMasterVolume(&current))) continue;
         auto [it, inserted] = mChanges.try_emplace(id.get(), Change{volume, current, current});
         auto& change = it->second;
+        change.session = volume;
+        change.restoreFailures = 0;
         // A mixer adjustment while reduced becomes the new normal volume.
         if (std::abs(current - change.applied) > 0.0001f) {
             change.original = current;

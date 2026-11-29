@@ -22,6 +22,7 @@ private:
         Microsoft::WRL::ComPtr<ISimpleAudioVolume> session;
         float original;
         float applied;
+        int restoreFailures = 0;
     };
 
     void updateSessions(IMMDevice& device, float multiplier);
