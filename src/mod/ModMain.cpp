@@ -1,4 +1,5 @@
 #include "core/Commands.hpp"
+#include "core/ConfigJson.hpp"
 #include "core/PowerState.hpp"
 #include "mod/SessionVolume.hpp"
 #include "mod/WindowState.hpp"
@@ -12,9 +13,7 @@
 #include <mc/network/LoopbackPacketSender.h>
 #include <mc/network/packet/CommandRequestPacket.h>
 #include <mc/network/packet/TextPacket.h>
-#include <nlohmann/json.hpp>
 
-#include <climits>
 #include <condition_variable>
 #include <filesystem>
 #include <fstream>
@@ -25,36 +24,8 @@
 
 namespace dfps {
 
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Profile, fpsLimit, volumePercent)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(IdleConfig, enabled, timeoutSeconds, profile)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ConfigData, version, enabled, toggleKey, fullSpeedWhileLoading,
-                                  showToggleMessages, focused, hovered, unfocused, minimized, idle)
-
 namespace {
 using namespace std::chrono_literals;
-using Json = nlohmann::json;
-
-void requireConfigTypes(Json const& value, Json const& defaults) {
-    if (defaults.is_object()) {
-        if (!value.is_object()) throw std::runtime_error("expected a JSON object");
-        for (auto const& [key, field] : defaults.items()) {
-            if (auto it = value.find(key); it != value.end()) requireConfigTypes(*it, field);
-        }
-    } else if (defaults.is_number_integer()) {
-        bool fits = false;
-        if (value.is_number_unsigned()) {
-            fits = value.get<Json::number_unsigned_t>() <= INT_MAX;
-        } else if (value.is_number_integer()) {
-            auto const number = value.get<Json::number_integer_t>();
-            fits = number >= INT_MIN && number <= INT_MAX;
-        }
-        if (!fits) {
-            throw std::runtime_error("expected a 32-bit integer");
-        }
-    } else if (value.type() != defaults.type()) {
-        throw std::runtime_error("unexpected JSON field type");
-    }
-}
 
 void sendLocalMessage(std::string const& message) {
     if (auto client = ll::service::getClientInstance()) {
@@ -133,7 +104,7 @@ bool Mod::load() {
             try {
                 std::ofstream out(tmpPath, std::ios::binary | std::ios::trunc);
                 out.exceptions(std::ios::failbit | std::ios::badbit);
-                out << Json(ConfigData{}).dump(4) << '\n';
+                out << serializeConfigJson(ConfigData{});
                 out.close();
                 std::filesystem::rename(tmpPath, mConfigPath);
             } catch (...) {
@@ -164,12 +135,7 @@ bool Mod::reload(bool force) {
         mLastConfig = contents;
         mLastConfigValid = false;
 
-        Json defaults = ConfigData{};
-        auto const edited = Json::parse(contents);
-        requireConfigTypes(edited, defaults);
-        defaults.update(edited, true);
-        auto config = defaults.get<ConfigData>();
-        sanitize(config);
+        auto config = parseConfigJson(contents);
         if (!parseHotkey(config.toggleKey).valid) {
             mSelf->getLogger().warn("Invalid toggleKey '{}'. The hotkey is unbound.", config.toggleKey);
         }
